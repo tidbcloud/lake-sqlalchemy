@@ -18,9 +18,8 @@ jobs:
         env:
           QUERY_DEFAULT_USER: tidbcloudlake
           QUERY_DEFAULT_PASSWORD: tidbcloudlake
-          # No object-storage I/O is exercised by this suite. Avoid the image
-          # bootstrap downloading a MinIO binary from a retired endpoint.
-          QUERY_STORAGE_TYPE: fs
+          # The nightly image no longer supports fs. This test service is disposable.
+          QUERY_STORAGE_TYPE: memory
         ports:
           - 8000:8000
     steps:
